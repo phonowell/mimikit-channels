@@ -37,7 +37,7 @@ const format = ({ exportKeys, dts }) => {
 }
 
 const current = format(readExports())
-const baseline = readFileSync(baselinePath, 'utf8')
+const baseline = readFileSync(baselinePath, 'utf8').replace(/\r\n/g, '\n')
 
 if (current !== baseline) {
   console.error('public API drift detected')
